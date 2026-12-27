@@ -3,6 +3,7 @@
 //   node tools/build.mjs --single   also one self-contained file, dist-single/index.html
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { site, parts, lessonFiles } from './course.mjs';
 import { renderer, frontmatter } from './lesson.mjs';
 
@@ -88,7 +89,9 @@ rmSync(dist, { recursive: true, force: true }); mkdirSync(join(dist, 'assets'), 
 cpSync(join(root, 'assets'), join(dist, 'assets'), { recursive: true });
 writeFileSync(join(dist, 'assets/course-data.js'), data);
 writeFileSync(join(dist, '.nojekyll'), '');
-const head = `${early}\n${icon}\n<link rel="stylesheet" href="assets/style.css">`, tail = `<script src="assets/app.js" defer></script>`;
+// a version from the content, so a browser never shows an old style or script after an update
+const v = createHash('sha256').update(['style.css', 'app.js'].map(f => readFileSync(join(root, 'assets', f))).join('') + JSON.stringify(verified)).update(JSON.stringify(all.map(p => p.body))).digest('hex').slice(0, 8);
+const head = `${early}\n${icon}\n<link rel="stylesheet" href="assets/style.css?v=${v}">`, tail = `<script src="assets/app.js?v=${v}" defer></script>`;
 for (const p of all) writeFileSync(join(dist, `${p.id}.html`), shell({ ...p, head, tail }));
 writeFileSync(join(dist, '404.html'), shell({ id: '404', t: `Page not found | ${site.title}`, desc, body: '<article><h1>There is no page here</h1><p>The address may have changed. Use the lesson list, or go back to the <a href="index.html">start of the course</a>.</p></article>', head: head, tail }));
 

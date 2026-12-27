@@ -100,7 +100,7 @@
 
   function withData(f) {
     if (window.COURSE) return f(window.COURSE);
-    const s = doc.createElement('script'); s.src = 'assets/course-data.js'; s.onload = () => f(window.COURSE); doc.head.append(s);
+    const s = doc.createElement('script'); s.src = 'assets/course-data.js' + (doc.querySelector('script[src*="app.js"]')?.getAttribute('src').match(/\?.*/)?.[0] ?? ''); s.onload = () => f(window.COURSE); doc.head.append(s);
   }
   function review(data) {
     const scope = $('#rv-scope'), card = $('#rv-card'), count = $('#rv-count');
