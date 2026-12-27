@@ -1,0 +1,2 @@
+# keeps short expressions on one line, as the lessons show them
+use_small_heuristics = "Max"

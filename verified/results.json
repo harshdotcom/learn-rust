@@ -1,0 +1,1461 @@
+{
+ "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "count": {
+  "run": 248,
+  "fail": 93,
+  "panic": 6,
+  "warn": 3,
+  "test": 5,
+  "check": 7
+ },
+ "examples": {
+  "002cd2ffee41bd11": {
+   "stdout": "Some(1)\nSome(\"a\")\n",
+   "stderr": ""
+  },
+  "00397a7722c74671": {
+   "stdout": "42 is the number 42\nabc is not a number: invalid digit found in string\n",
+   "stderr": ""
+  },
+  "0085cd7439964c7c": {
+   "stdout": "asha-007\n",
+   "stderr": ""
+  },
+  "00e6c9e2499bd7f8": {
+   "stdout": "used 6\nasked for 6, using the last 4\nwaiting for the charger\n",
+   "stderr": ""
+  },
+  "02b96210437770f1": {
+   "stdout": "9\n1.5\npear\n",
+   "stderr": ""
+  },
+  "034f388efa21c9b3": {
+   "stdout": "",
+   "stderr": "error[E0106]: missing lifetime specifier\n --> src/main.rs:1:32\n  |\n1 | fn longer(a: &str, b: &str) -> &str {\n  |              ----     ----     ^ expected named lifetime parameter\n  |\n  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`\nhelp: consider introducing a named lifetime parameter\n  |\n1 | fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {\n  |          ++++     ++          ++          ++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "0355161a4056d5f7": {
+   "stdout": "local text\n",
+   "stderr": ""
+  },
+  "0386944ffff59f42": {
+   "stdout": "[1, 2, 3]\n",
+   "stderr": ""
+  },
+  "038eaede159181cc": {
+   "stdout": "",
+   "stderr": ""
+  },
+  "049f4deaad142d9b": {
+   "stdout": "4000\n",
+   "stderr": ""
+  },
+  "04e4d680bfa1d9a5": {
+   "stdout": "Err(\"cannot read robot.toml: No such file or directory (os error 2)\")\n",
+   "stderr": ""
+  },
+  "058000160eee668c": {
+   "stdout": "row by row       18.339184ms\ncolumn by column 97.03568ms\n",
+   "stderr": ""
+  },
+  "05bf47719d5aaac4": {
+   "stdout": "Rex says hello\nunit 7 beeps\n",
+   "stderr": ""
+  },
+  "0690ae8c3b9a33fc": {
+   "stdout": "4\n",
+   "stderr": ""
+  },
+  "06f0e670c901cf4e": {
+   "stdout": "whole program begins\npart begins\npart ends, under five seconds: true\nback in main\nwhole program ends, under five seconds: true\n",
+   "stderr": ""
+  },
+  "0731f0caf0c2b4c8": {
+   "stdout": "yes\nyes\n",
+   "stderr": ""
+  },
+  "08615041716fccdd": {
+   "stdout": "",
+   "stderr": "error[E0425]: cannot find value `total` in this scope\n --> src/main.rs:6:16\n  |\n6 |     println!(\"{total}\");\n  |                ^^^^^\n  |\nhelp: the binding `total` is available in a different scope in the same function\n --> src/main.rs:3:13\n  |\n3 |         let total = 5;\n  |             ^^^^^\n\nerror: aborting due to 1 previous error\n"
+  },
+  "09533c4eb0009a49": {
+   "stdout": "",
+   "stderr": "error[E0369]: binary operation `==` cannot be applied to type `Point`\n --> src/main.rs:6:31\n  |\n6 |     let same = Point { x: 1 } == Point { x: 1 };\n  |                -------------- ^^ -------------- Point\n  |                |\n  |                Point\n  |\nnote: an implementation of `PartialEq` might be missing for `Point`\n --> src/main.rs:1:1\n  |\n1 | struct Point {\n  | ^^^^^^^^^^^^ must implement `PartialEq`\nhelp: consider annotating `Point` with `#[derive(PartialEq)]`\n  |\n1 + #[derive(PartialEq)]\n2 | struct Point {\n  |\n\nerror: aborting due to 1 previous error\n"
+  },
+  "0a72a886f9f7bedf": {
+   "stdout": "",
+   "stderr": "error[E0502]: cannot borrow `queue` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let next = &queue[0];\n  |                 ----- immutable borrow occurs here\n4 |     queue.push(\"Chen\");\n  |     ^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"serving {next}, {} waiting\", queue.len());\n  |                        ---- immutable borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "0c30d0b20503e50f": {
+   "stdout": "Pair { left: \"b\", right: \"a\" }\n2.5\n",
+   "stderr": ""
+  },
+  "0c4d0fcc26490560": {
+   "stdout": "\nrunning 1 test\ntest average_of_nothing_is_zero ... FAILED\n\nfailures:\n\n---- average_of_nothing_is_zero stdout ----\n\nthread 'average_of_nothing_is_zero' panicked at src/main.rs:7:5:\nassertion `left == right` failed: an empty list needs a decision\n  left: NaN\n right: 0.0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    average_of_nothing_is_zero\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+   "stderr": ""
+  },
+  "0d164e70b312a252": {
+   "stdout": "",
+   "stderr": "error[E0080]: evaluation panicked: BUFFER must be a power of two\n --> src/main.rs:2:15\n  |\n2 | const _: () = assert!(BUFFER.is_power_of_two(), \"BUFFER must be a power of two\");\n  |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `_` failed here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "0e74b4a7c30be1ee": {
+   "stdout": "Ok(5)\nErr(ParseIntError { kind: InvalidDigit })\n",
+   "stderr": ""
+  },
+  "0e8f9d58a5bcbcfb": {
+   "stdout": "moving to 3,-1\nsaying: hello\nlight: 255 0 0\nstopping\n",
+   "stderr": ""
+  },
+  "0ef20d3bc1eb6357": {
+   "stdout": "110\n",
+   "stderr": ""
+  },
+  "103c4f3d54f77357": {
+   "stdout": "2000 items, 500 from thread 2\n",
+   "stderr": ""
+  },
+  "127fe8ebc2387a4a": {
+   "stdout": "\nrunning 3 tests\ntest a_test_may_use_question_marks ... ok\ntest bad_ids_are_reported ... ok\ntest big_numbers_panic - should panic ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+   "stderr": ""
+  },
+  "139967c173702be5": {
+   "stdout": "text text readers: 2\nreaders: 0\n",
+   "stderr": ""
+  },
+  "142d9daedb4003f4": {
+   "stdout": "first 21, last 25\n4 readings\n21 23 19 25 \n",
+   "stderr": ""
+  },
+  "154e557eec9e65c1": {
+   "stdout": "104\nquit\n1 2\n100\n",
+   "stderr": ""
+  },
+  "155a7f6cfaf1e071": {
+   "stdout": "dark\nshining at 80%\n",
+   "stderr": ""
+  },
+  "156b3a0f86df11f0": {
+   "stdout": "First\nSecond\n",
+   "stderr": ""
+  },
+  "172eb0bf062e805c": {
+   "stdout": "",
+   "stderr": "error[E0369]: cannot add `{integer}` to `Option<i32>`\n --> src/main.rs:3:26\n  |\n3 |     println!(\"{}\", found + 1);\n  |                    ----- ^ - {integer}\n  |                    |\n  |                    Option<i32>\n  |\nnote: `Option<i32>` does not implement `Add<{integer}>`\n --> /rustc/library/core/src/option.rs:598:0\n  |\n  = note: `Option<i32>` is defined in another crate\n\nerror: aborting due to 1 previous error\n"
+  },
+  "17a6c6fe510da1d0": {
+   "stdout": "start\nhi\nend\n",
+   "stderr": ""
+  },
+  "1884c6991655f986": {
+   "stdout": "ok to give away\nok to share\nBolt (0.0, 0.0)\n",
+   "stderr": ""
+  },
+  "18b3eb53e4b2ca84": {
+   "stdout": "42\n",
+   "stderr": ""
+  },
+  "19c42d6d96925e0c": {
+   "stdout": "",
+   "stderr": "error[E0277]: the type `[{integer}]` cannot be indexed by `i32`\n --> src/main.rs:4:22\n  |\n4 |     println!(\"{}\", v[i]);\n  |                      ^ slice indices are of type `usize` or ranges of `usize`\n  |\n  = help: the trait `SliceIndex<[{integer}]>` is not implemented for `i32`\nhelp: `usize` implements trait `SliceIndex<T>`\n --> /rustc/library/core/src/slice/index.rs:179:0\n  |\n  = note: `SliceIndex<[T]>`\n --> /rustc/library/core/src/bstr/traits.rs:201:0\n  |\n  = note: `SliceIndex<ByteStr>`\n  = note: required for `Vec<{integer}>` to implement `Index<i32>`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "1a4708c717469adb": {
+   "stdout": "9\n",
+   "stderr": ""
+  },
+  "1abfa665273ebf91": {
+   "stdout": "Matrix([[-1.0], [3.0]])\n",
+   "stderr": ""
+  },
+  "1b5949b6636d2c03": {
+   "stdout": "\nrunning 2 tests\ntest century_years ... ok\ntest ordinary_years ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+   "stderr": ""
+  },
+  "1bcc297214a87d1a": {
+   "stdout": "green\n",
+   "stderr": ""
+  },
+  "1be1cc09953c9dd3": {
+   "stdout": "",
+   "stderr": "error[E0515]: cannot return reference to local variable `s`\n --> src/main.rs:3:5\n  |\n3 |     &s\n  |     ^^ returns a reference to data owned by the current function\n\nerror: aborting due to 1 previous error\n"
+  },
+  "1c1e3e18b60ea163": {
+   "stdout": "",
+   "stderr": ""
+  },
+  "1c44474a26c7623e": {
+   "stdout": "[2, 3]\n[]\n[]\n",
+   "stderr": ""
+  },
+  "1ca5baf8183728d5": {
+   "stdout": "",
+   "stderr": "error[E0004]: non-exhaustive patterns: `&Light::Blinking` not covered\n  --> src/main.rs:8:11\n   |\n 8 |     match light {\n   |           ^^^^^ pattern `&Light::Blinking` not covered\n   |\nnote: `Light` defined here\n  --> src/main.rs:1:6\n   |\n 1 | enum Light {\n   |      ^^^^^\n...\n 4 |     Blinking,\n   |     -------- not covered\n   = note: the matched value is of type `&Light`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n10 ~         Light::On(level) => format!(\"shining at {level}%\"),\n11 ~         &Light::Blinking => todo!(),\n   |\n\nerror: aborting due to 1 previous error\n"
+  },
+  "1e26644b37e52800": {
+   "stdout": "",
+   "stderr": "error[E0596]: cannot borrow `*who` as mutable, as it is behind a `&` reference\n --> src/main.rs:8:5\n  |\n8 |     who.push_str(\" the brave\");\n  |     ^^^ `who` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n7 | fn add_title(who: &mut String) {\n  |                    +++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "1e66212521d8cd94": {
+   "stdout": "R!U!S!T!\n",
+   "stderr": ""
+  },
+  "1ef86e8d07662af6": {
+   "stdout": "",
+   "stderr": "error[E0499]: cannot borrow `score` as mutable more than once at a time\n --> src/main.rs:4:13\n  |\n3 |     let a = &mut score;\n  |             ---------- first mutable borrow occurs here\n4 |     let b = &mut score;\n  |             ^^^^^^^^^^ second mutable borrow occurs here\n5 |     *a += 1;\n  |     ------- first borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "1f4a5f2b23754ff3": {
+   "stdout": "17\n",
+   "stderr": ""
+  },
+  "202aca7c153e4f5e": {
+   "stdout": "row 1 seat 1\nrow 1 seat 3\nrow 2 seat 1\nrow 2 seat 3\n",
+   "stderr": ""
+  },
+  "2033e6bd45997eb2": {
+   "stdout": "inner block ends\n  dropping c\nmain ends\n  dropping b\n  dropping a\n",
+   "stderr": ""
+  },
+  "2099bfdcdf6732db": {
+   "stdout": "",
+   "stderr": "error[E0308]: mismatched types\n  --> src/main.rs:13:15\n   |\n13 |     times(&a, &b);\n   |     -----     ^^ expected `2`, found `3`\n   |     |\n   |     arguments to this function are incorrect\n   |\n   = note: expected reference `&Matrix<2, _>`\n              found reference `&Matrix<3, 1>`\nnote: function defined here\n  --> src/main.rs:3:4\n   |\n 3 | fn times<const R: usize, const C: usize, const K: usize>(\n   |    ^^^^^\n 4 |     _a: &Matrix<R, C>,\n 5 |     _b: &Matrix<C, K>,\n   |     -----------------\n\nerror: aborting due to 1 previous error\n"
+  },
+  "210be11e4b06e651": {
+   "stdout": "{\"name\":\"Bolt\",\"battery\":80,\"tags\":[\"indoor\"]}\nRobot { name: \"Nut\", battery: 12, tags: [] }\ninvalid value: integer `900`, expected u8 at line 1 column 27\n",
+   "stderr": ""
+  },
+  "213c5895a46ee16b": {
+   "stdout": "good\ngood\nmorning\n",
+   "stderr": ""
+  },
+  "213eecbab0457704": {
+   "stdout": "3.14\n9.00\n10.00\n",
+   "stderr": ""
+  },
+  "21a379ffd6d1c804": {
+   "stdout": "[WARN] battery low\n[INFO] docking\n",
+   "stderr": ""
+  },
+  "229b901ae66b1a2d": {
+   "stdout": "Some(\"Dina\")\n[\"Zoe\", \"Ben\", \"Chen\"]\ntrue\n",
+   "stderr": ""
+  },
+  "23063b8f29e01ecb": {
+   "stdout": "4000\n",
+   "stderr": ""
+  },
+  "23fb5fcf1ef584fb": {
+   "stdout": "8 bytes\n6\n",
+   "stderr": ""
+  },
+  "2419d3dc65446fdd": {
+   "stdout": "",
+   "stderr": "error[E0382]: borrow of moved value: `name`\n --> src/main.rs:4:20\n  |\n2 |     let name = String::from(\"Asha\");\n  |         ---- move occurs because `name` has type `String`, which does not implement the `Copy` trait\n3 |     greet(name);\n  |           ---- value moved here\n4 |     println!(\"bye {name}\");\n  |                    ^^^^ value borrowed here after move\n  |\nnote: consider changing this parameter type in function `greet` to borrow instead if owning the value isn't necessary\n --> src/main.rs:7:15\n  |\n7 | fn greet(who: String) {\n  |    -----      ^^^^^^ this parameter takes ownership of the value\n  |    |\n  |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     greet(name.clone());\n  |               ++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "24e71676efb287e0": {
+   "stdout": "Ok(31)\nErr(\"\\\"old\\\" is not an age\")\nErr(\"200 is too old\")\n",
+   "stderr": ""
+  },
+  "254ba500b180d0d7": {
+   "stdout": "inside: 15\n10\n",
+   "stderr": ""
+  },
+  "259ab14638281ca4": {
+   "stdout": "\"hello\"\n[1, 2, 3]\n42\n",
+   "stderr": ""
+  },
+  "25d5c60178f267f4": {
+   "stdout": "map after 30 ms, weather after 20 ms\n",
+   "stderr": ""
+  },
+  "25dde54cb4b8c321": {
+   "stdout": "86400 hello\n",
+   "stderr": ""
+  },
+  "2682e37a83cdeaf1": {
+   "stdout": "2:03:04\n",
+   "stderr": ""
+  },
+  "274dd948ce2856e7": {
+   "stdout": "0.8\n13\n",
+   "stderr": ""
+  },
+  "276b4f5c5f26f7d4": {
+   "stdout": "",
+   "stderr": "error[E0106]: missing lifetime specifier\n --> src/main.rs:2:11\n  |\n2 |     text: &str,\n  |           ^ expected named lifetime parameter\n  |\nhelp: consider introducing a named lifetime parameter\n  |\n1 ~ struct View<'a> {\n2 ~     text: &'a str,\n  |\n\nerror: aborting due to 1 previous error\n"
+  },
+  "28118b09ad771813": {
+   "stdout": "",
+   "stderr": "error[E0599]: no method named `clone` found for struct `Robot` in the current scope\n --> src/main.rs:5:18\n  |\n1 | struct Robot;\n  | ------------ method `clone` not found for this struct\n...\n5 |     let copy = r.clone();\n  |                  ^^^^^ method not found in `Robot`\n  |\n  = help: items from traits can only be used if the trait is implemented and in scope\n  = note: the following trait defines an item `clone`, perhaps you need to implement it:\n          candidate #1: `Clone`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "28f7c97de06fe591": {
+   "stdout": "",
+   "stderr": "error[E0505]: cannot move out of `name` because it is borrowed\n --> src/main.rs:4:10\n  |\n2 |     let name = String::from(\"Asha\");\n  |         ---- binding `name` declared here\n3 |     let look = &name;\n  |                ----- borrow of `name` occurs here\n4 |     drop(name);\n  |          ^^^^ move out of `name` occurs here\n5 |     println!(\"{look}\");\n  |                ---- borrow later used here\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let look = &name.clone();\n  |                     ++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "2a4e1104344f1f0b": {
+   "stdout": "camera only\n",
+   "stderr": ""
+  },
+  "2acfd1da998fa408": {
+   "stdout": "",
+   "stderr": "error[E0502]: cannot borrow `name` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:15\n  |\n3 |     let look = &name;\n  |                ----- immutable borrow occurs here\n4 |     add_title(&mut name);\n  |               ^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"{look}\");\n  |                ---- immutable borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "2c254941008a6fec": {
+   "stdout": "[\"ONE\"] [\"one\"]\n",
+   "stderr": ""
+  },
+  "2ed317b66bc4ea52": {
+   "stdout": "",
+   "stderr": "error[E0119]: conflicting implementations of trait `Boxed` for type `i32`\n  --> src/main.rs:13:1\n   |\n 7 | impl<T: Display> Boxed for T {\n   | ---------------------------- first implementation here\n...\n13 | impl Boxed for i32 {\n   | ^^^^^^^^^^^^^^^^^^ conflicting implementation for `i32`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "2ede034a04aaea11": {
+   "stdout": "I have 5 apples\n",
+   "stderr": ""
+  },
+  "301ddb5fd0c52023": {
+   "stdout": "Ok(4.5)\nErr(Float(ParseFloatError { kind: Invalid }))\n",
+   "stderr": ""
+  },
+  "311fbd7671e09980": {
+   "stdout": "212\n-40\n",
+   "stderr": ""
+  },
+  "322a23f3abd5b5b5": {
+   "stdout": "Some(12)\nthe number must not be negative\ninvalid digit found in string\n",
+   "stderr": ""
+  },
+  "32a5da55652041e8": {
+   "stdout": "Pleasant\n",
+   "stderr": ""
+  },
+  "34d8a87d191d4b9d": {
+   "stdout": "",
+   "stderr": "error[E0038]: the trait `Shape` is not dyn compatible\n --> src/main.rs:5:14\n  |\n5 | fn show(_s: &dyn Shape) {}\n  |              ^^^^^^^^^ `Shape` is not dyn compatible\n  |\nnote: for a trait to be dyn compatible it needs to allow building a vtable\n      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>\n --> src/main.rs:2:24\n  |\n1 | trait Shape {\n  |       ----- this trait is not dyn compatible...\n2 |     fn twice(&self) -> Self;\n  |                        ^^^^ ...because method `twice` references the `Self` type in its return type\n  = help: consider moving `twice` to another trait\n\nerror: aborting due to 1 previous error\n"
+  },
+  "353e46dbcd6d9c85": {
+   "stdout": "Some(\"move\") Some(\"3\")\n",
+   "stderr": ""
+  },
+  "358e2a124555f1a7": {
+   "stdout": "serving Asha\n3 waiting\n",
+   "stderr": ""
+  },
+  "35a9dcf3b9ce6b1c": {
+   "stdout": "Before: 5\nAfter: 4\n",
+   "stderr": ""
+  },
+  "36027edec023a52e": {
+   "stdout": "world hello\n",
+   "stderr": ""
+  },
+  "37c60ecfd7b0ee40": {
+   "stdout": "2500\n",
+   "stderr": ""
+  },
+  "380d12ab0b04d515": {
+   "stdout": "",
+   "stderr": "error[E0308]: mismatched types\n  --> src/main.rs:11:12\n   |\n11 |     cancel(user);\n   |     ------ ^^^^ expected `OrderId`, found `UserId`\n   |     |\n   |     arguments to this function are incorrect\n   |\nnote: function defined here\n  --> src/main.rs:4:4\n   |\n 4 | fn cancel(order: OrderId) {\n   |    ^^^^^^ --------------\n\nerror: aborting due to 1 previous error\n"
+  },
+  "3885355c92931456": {
+   "stdout": "RUST!\n",
+   "stderr": ""
+  },
+  "38979aef48282cc0": {
+   "stdout": "[20, 30, 40]\n",
+   "stderr": ""
+  },
+  "38ed9b7f212dd003": {
+   "stdout": "",
+   "stderr": "error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)\n --> src/main.rs:2:29\n  |\n1 | fn main() {\n  | --------- this function should return `Result` or `Option` to accept `?`\n2 |     let n: i32 = \"5\".parse()?;\n  |                             ^ cannot use the `?` operator in a function that returns `()`\n  |\nhelp: consider adding return type\n  |\n1 ~ fn main() -> Result<(), Box<dyn std::error::Error>> {\n2 |     let n: i32 = \"5\".parse()?;\n3 |     println!(\"{n}\");\n4 +     Ok(())\n  |\n\nerror: aborting due to 1 previous error\n"
+  },
+  "3919fad63d662b87": {
+   "stdout": "32 16 16\n",
+   "stderr": ""
+  },
+  "3ab2f9f24489ccea": {
+   "stdout": "2 bytes, 1 char\n18 bytes, 6 chars\nSome('न')\n",
+   "stderr": ""
+  },
+  "3e0f66ba05f5aa87": {
+   "stdout": "3 the\n2 and\n1 bird\n1 cat\n1 dog\n",
+   "stderr": ""
+  },
+  "3ed5c1f7e1d54d30": {
+   "stdout": "hello\n",
+   "stderr": ""
+  },
+  "3f5d38a420b72223": {
+   "stdout": "true\n[Cell { row: 0, col: 0 }, Cell { row: 1, col: 2 }, Cell { row: 2, col: 0 }]\n1\n",
+   "stderr": ""
+  },
+  "4093bb6b7dd73e34": {
+   "stdout": "",
+   "stderr": "error: future cannot be sent between threads safely\n   --> src/main.rs:7:5\n    |\n  7 | /     tokio::spawn(async {\n  8 | |         let shared = Rc::new(5);\n  9 | |         tick().await;\n 10 | |         println!(\"{shared}\");\n 11 | |     });\n    | |______^ future created by async block is not `Send`\n    |\n    = help: within `{async block@src/main.rs:7:18: 7:23}`, the trait `Send` is not implemented for `Rc<i32>`\nnote: future is not `Send` as this value is used across an await\n   --> src/main.rs:9:16\n    |\n  8 |         let shared = Rc::new(5);\n    |             ------ has type `Rc<i32>` which is not `Send`\n  9 |         tick().await;\n    |                ^^^^^ await occurs here, with `shared` maybe used later\nnote: required by a bound in `tokio::spawn`\n   --> ~/.cargo/registry/tokio-1.55.0/src/task/spawn.rs:176:21\n    |\n174 |     pub fn spawn<F>(future: F) -> JoinHandle<F::Output>\n175 |     where\n176 |         F: Future + Send + 'static,\n    |                     ^^^^ required by this bound in `spawn`\n"
+  },
+  "40e0ea4e7b92fd48": {
+   "stdout": "",
+   "stderr": "error[E0382]: borrow of moved value: `a`\n --> src/main.rs:4:16\n  |\n2 |     let a = vec![1, 2];\n  |         - move occurs because `a` has type `Vec<i32>`, which does not implement the `Copy` trait\n3 |     let b = a;\n  |             - value moved here\n4 |     println!(\"{a:?} {b:?}\");\n  |                ^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let b = a.clone();\n  |              ++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "41a3fc5d6995842f": {
+   "stdout": "hello Bolt\nhello Bolt\n2\n",
+   "stderr": ""
+  },
+  "41c7b6d8d15f3240": {
+   "stdout": "[true, false, true, false]\n",
+   "stderr": ""
+  },
+  "4321f3b5d2794f7c": {
+   "stdout": "Vec2 { x: 2.0, y: 2.0 }\n",
+   "stderr": ""
+  },
+  "4492e20e342dd52b": {
+   "stdout": "[\"handled start\", \"handled jump\"], 0 left\n",
+   "stderr": ""
+  },
+  "44c73c4b9480442b": {
+   "stdout": "hello and hello\n",
+   "stderr": ""
+  },
+  "46160accab171013": {
+   "stdout": "250\n",
+   "stderr": ""
+  },
+  "461b816545a37f3a": {
+   "stdout": "Ok(Robot { name: \"Bolt\", max_speed: 40, lights: true })\n",
+   "stderr": ""
+  },
+  "46934075d073ef30": {
+   "stdout": "\nrunning 2 tests\ntest tests::limits_hold ... ok\ntest tests::normal_values_stay ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+   "stderr": ""
+  },
+  "4704f857487704db": {
+   "stdout": "Point { x: 1.0, y: 2.5 }\nPoint {\n    x: 9.0,\n    y: 2.5,\n}\nsame? false\n",
+   "stderr": ""
+  },
+  "47253f532d2ab672": {
+   "stdout": "append \" there\" gives hi there\nupper gives HI THERE\n",
+   "stderr": ""
+  },
+  "47e85438be46303d": {
+   "stdout": "16\n9\n",
+   "stderr": ""
+  },
+  "481815adc8584726": {
+   "stdout": "hello Asha\nbye Asha\n",
+   "stderr": ""
+  },
+  "4982362a261dd4d9": {
+   "stdout": "3\n2\n1\n",
+   "stderr": ""
+  },
+  "4a96377a09c7cc00": {
+   "stdout": "join by +           47.1µs each\nnew each time      104.9µs each\nwith capacity       22.9µs each\n",
+   "stderr": ""
+  },
+  "4a9c803c9c225ac0": {
+   "stdout": "",
+   "stderr": "error[E0282]: type annotations needed for `Vec<_>`\n --> src/main.rs:2:9\n  |\n2 |     let list = Vec::new();\n  |         ^^^^   ---------- type must be known at this point\n  |\nhelp: consider giving `list` an explicit type, where the type for type parameter `T` is specified\n  |\n2 |     let list: Vec<T> = Vec::new();\n  |             ++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "4b9f70fba3d8dc69": {
+   "stdout": "12\n100\n",
+   "stderr": ""
+  },
+  "4c4b08c3f5ffa8e5": {
+   "stdout": "",
+   "stderr": "error[E0277]: the size for values of type `str` cannot be known at compilation time\n --> src/main.rs:2:9\n  |\n2 |     let text: str = *\"hello\";\n  |         ^^^^ doesn't have a size known at compile-time\n  |\n  = help: the trait `Sized` is not implemented for `str`\n  = note: all local variables must have a statically known size\nhelp: consider borrowing here\n  |\n2 |     let text: &str = *\"hello\";\n  |               +\n\nerror: aborting due to 1 previous error\n"
+  },
+  "4ed7b90741fe1ec3": {
+   "stdout": "",
+   "stderr": "error[E0308]: mismatched types\n --> src/main.rs:3:8\n  |\n3 |     if count {\n  |        ^^^^^ expected `bool`, found integer\n\nerror: aborting due to 1 previous error\n"
+  },
+  "50afbd19195924df": {
+   "stdout": "",
+   "stderr": "error[E0384]: cannot assign twice to immutable variable `count`\n --> src/main.rs:3:5\n  |\n2 |     let count = 0;\n  |         ----- first assignment to `count`\n3 |     count += 1;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut count = 0;\n  |         +++\n\nerror[E0384]: cannot assign twice to immutable variable `count`\n --> src/main.rs:4:5\n  |\n2 |     let count = 0;\n  |         ----- first assignment to `count`\n3 |     count += 1;\n4 |     count += 2;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut count = 0;\n  |         +++\n\nerror: aborting due to 2 previous errors\n"
+  },
+  "5197f36bce168cf0": {
+   "stdout": "running\n",
+   "stderr": ""
+  },
+  "51e4b6efc9bd1af0": {
+   "stdout": "6\n",
+   "stderr": ""
+  },
+  "524ef7046051eed9": {
+   "stdout": "ASHA & BEN, 4\nOk([1, 2, 3])\nErr(ParseIntError { kind: InvalidDigit })\n",
+   "stderr": ""
+  },
+  "52603525df342405": {
+   "stdout": "Some(5.0)\nNone\n",
+   "stderr": ""
+  },
+  "52eb8364e1fd8606": {
+   "stdout": "5 5\n",
+   "stderr": ""
+  },
+  "53395af2fdef0a7e": {
+   "stdout": "[2, 3, 5, 7]\n",
+   "stderr": ""
+  },
+  "5390011ae0c6b4c3": {
+   "stdout": "Bolt is at 0,0 with 80%\n",
+   "stderr": ""
+  },
+  "543a39e2fde8cd8c": {
+   "stdout": "",
+   "stderr": "error[E0597]: `coffee` does not live long enough\n  --> src/main.rs:10:31\n   |\n 9 |         let coffee = String::from(\"coffee\");\n   |             ------ binding `coffee` declared here\n10 |         result = longer(&tea, &coffee);\n   |                               ^^^^^^^ borrowed value does not live long enough\n11 |     }\n   |     - `coffee` dropped here while still borrowed\n12 |     println!(\"{result}\");\n   |                ------ borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "564fbf6cf3d7b182": {
+   "stdout": "",
+   "stderr": "error[E0277]: the type `str` cannot be indexed by `{integer}`\n --> src/main.rs:3:25\n  |\n3 |     println!(\"{}\", word[0]);\n  |                         ^ string indices are ranges of `usize`\n  |\n  = help: the trait `SliceIndex<str>` is not implemented for `{integer}`\n  = note: you can use `.chars().nth()` or `.bytes().nth()`\n          for more information, see chapter 8 in The Book: <https://doc.rust-lang.org/book/ch08-02-strings.html#indexing-into-strings>\nhelp: `usize` implements trait `SliceIndex<T>`\n --> /rustc/library/core/src/slice/index.rs:179:0\n  |\n  = note: `SliceIndex<[T]>`\n --> /rustc/library/core/src/bstr/traits.rs:201:0\n  |\n  = note: `SliceIndex<ByteStr>`\n  = note: required for `String` to implement `Index<{integer}>`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "57a80526c5994a7d": {
+   "stdout": "0: nothing\n3: small\n12: big\n25: big and odd\n400: big\n",
+   "stderr": ""
+  },
+  "57cb8d37d2f740c4": {
+   "stdout": "Some(7)\nsecond: false\nafter: true\n",
+   "stderr": ""
+  },
+  "58bbb8d53d613fc2": {
+   "stdout": "1000 random texts survived\n3a1b \"a\"\n",
+   "stderr": ""
+  },
+  "59a8071ff9bd8c4a": {
+   "stdout": "",
+   "stderr": "error[E0382]: borrow of moved value: `list`\n --> src/main.rs:4:16\n  |\n2 |     let list = vec![1, 2, 3];\n  |         ---- move occurs because `list` has type `Vec<i32>`, which does not implement the `Copy` trait\n3 |     let sum = total(list);\n  |                     ---- value moved here\n4 |     println!(\"{list:?}\");\n  |                ^^^^ value borrowed here after move\n  |\nnote: consider changing this parameter type in function `total` to borrow instead if owning the value isn't necessary\n --> src/main.rs:8:17\n  |\n8 | fn total(items: Vec<i32>) -> i32 {\n  |    -----        ^^^^^^^^ this parameter takes ownership of the value\n  |    |\n  |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let sum = total(list.clone());\n  |                         ++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "5aadb939a7e02fb7": {
+   "stdout": "6\n",
+   "stderr": ""
+  },
+  "5ad5190fd79994f4": {
+   "stdout": "",
+   "stderr": "error[E0597]: `word` does not live long enough\n --> src/main.rs:5:16\n  |\n4 |         let word = String::from(\"gone\");\n  |             ---- binding `word` declared here\n5 |         view = &word;\n  |                ^^^^^ borrowed value does not live long enough\n6 |     }\n  |     - `word` dropped here while still borrowed\n7 |     println!(\"{view}\");\n  |                ---- borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "5b2f8d5ee310d1ed": {
+   "stdout": "",
+   "stderr": "error[E0277]: the size for values of type `str` cannot be known at compilation time\n --> src/main.rs:7:10\n  |\n7 |     show(text);\n  |     ---- ^^^^ doesn't have a size known at compile-time\n  |     |\n  |     required by a bound introduced by this call\n  |\n  = help: the trait `Sized` is not implemented for `str`\nnote: required by an implicit `Sized` bound in `show`\n --> src/main.rs:1:9\n  |\n1 | fn show<T: std::fmt::Debug>(x: &T) {\n  |         ^ required by the implicit `Sized` requirement on this type parameter in `show`\nhelp: consider relaxing the implicit `Sized` restriction\n  |\n1 | fn show<T: std::fmt::Debug + ?Sized>(x: &T) {\n  |                            ++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "5b4974f85ff4d93d": {
+   "stdout": "Asha\nAsha the brave\n",
+   "stderr": ""
+  },
+  "5b65d87d7bfcbc2e": {
+   "stdout": "50\n",
+   "stderr": ""
+  },
+  "5d1d03f6a4bfa125": {
+   "stdout": "",
+   "stderr": "warning: `Iterator::map` call that discard the iterator's values\n --> src/main.rs:3:20\n  |\n3 |     numbers.iter().map(|n| println!(\"{n}\"));\n  |                    ^^^^-------------------^\n  |                    |   |\n  |                    |   this function returns `()`, which is likely not what you wanted\n  |                    |   called `Iterator::map` with callable that returns `()`\n  |                    after this call to map, the resulting iterator is `impl Iterator<Item = ()>`, which means the only information carried by the iterator is the number of items\n  |\n  = note: `Iterator::map`, like many of the methods on `Iterator`, gets executed lazily, meaning that its effects won't be visible until it is iterated\n  = note: `#[warn(map_unit_fn)]` (part of `#[warn(unused)]`) on by default\nhelp: you might have meant to use `Iterator::for_each`\n  |\n3 -     numbers.iter().map(|n| println!(\"{n}\"));\n3 +     numbers.iter().for_each(|n| println!(\"{n}\"));\n  |\n\nwarning: unused `Map` that must be used\n --> src/main.rs:3:5\n  |\n3 |     numbers.iter().map(|n| println!(\"{n}\"));\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |\n  = note: iterators are lazy and do nothing unless consumed\n  = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default\nhelp: use `let _ = ...` to ignore the resulting value\n  |\n3 |     let _ = numbers.iter().map(|n| println!(\"{n}\"));\n  |     +++++++\n\nwarning: 2 warnings emitted\n\n"
+  },
+  "5d2bdb2134ba2844": {
+   "stdout": "",
+   "stderr": "\nthread 'main' panicked at src/main.rs:4:20:\nindex out of bounds: the len is 4 but the index is 7\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  "5d617b92f3c1b3ae": {
+   "stdout": "order: turn left\norder: stop\nno orders for a while, going to sleep\n",
+   "stderr": ""
+  },
+  "5d9dcf1c8dfd6e6e": {
+   "stdout": "{\"Asha\": 28, \"Ben\": 31}\n",
+   "stderr": ""
+  },
+  "5daf0c5dd410b9ab": {
+   "stdout": "polling\n  2 to go, come back later\npolling\n  1 to go, come back later\npolling\nlift off\n",
+   "stderr": ""
+  },
+  "5ef56926ecfeabdb": {
+   "stdout": "hello Asha\nhello Ben\n",
+   "stderr": ""
+  },
+  "5f1639f27671281a": {
+   "stdout": "Bolt walked 1\n",
+   "stderr": ""
+  },
+  "5fed0232baa75166": {
+   "stdout": "main keeps working\nthe worker found 500000500000\n",
+   "stderr": ""
+  },
+  "605ae76c19495c35": {
+   "stdout": "level 30\nnothing to measure\n",
+   "stderr": ""
+  },
+  "6092af5ec882d7e0": {
+   "stdout": "[1, 3, 6, 10]\n",
+   "stderr": ""
+  },
+  "6164ac180283c074": {
+   "stdout": "[1, 2, 3]\n6\n",
+   "stderr": ""
+  },
+  "626f5f64199535d7": {
+   "stdout": "2 3 4\n",
+   "stderr": ""
+  },
+  "637237b3b8c778ca": {
+   "stdout": "speed is 3\nname is Bolt\n",
+   "stderr": ""
+  },
+  "64b7ce0c3b1c11be": {
+   "stdout": "",
+   "stderr": "error[E0502]: cannot borrow `line` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let word = first_word(&line);\n  |                           ----- immutable borrow occurs here\n4 |     line.clear();\n  |     ^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"{word}\");\n  |                ---- immutable borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "66449573b6bd02ee": {
+   "stdout": "3\n1\n3.5\n",
+   "stderr": ""
+  },
+  "66582135bd312016": {
+   "stdout": "",
+   "stderr": "\nthread 'main' panicked at src/main.rs:3:31:\ncalled `Option::unwrap()` on a `None` value\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  "66de1857b7195123": {
+   "stdout": "3.5 m, 2 s, 12 V\n",
+   "stderr": ""
+  },
+  "6865669e08f0f3c8": {
+   "stdout": "",
+   "stderr": "error[E0038]: the trait `Shape` is not dyn compatible\n  --> src/main.rs:14:20\n   |\n14 |     let s: Box<dyn Shape> = Box::new(Square);\n   |                    ^^^^^ `Shape` is not dyn compatible\n   |\nnote: for a trait to be dyn compatible it needs to allow building a vtable\n      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>\n  --> src/main.rs:2:23\n   |\n 1 | trait Shape {\n   |       ----- this trait is not dyn compatible...\n 2 |     fn copy(&self) -> Self;\n   |                       ^^^^ ...because method `copy` references the `Self` type in its return type\n   = help: consider moving `copy` to another trait\n   = help: only type `Square` implements `Shape`; consider using it directly instead.\n\nerror: aborting due to 1 previous error\n"
+  },
+  "686d7a46726bee3e": {
+   "stdout": "",
+   "stderr": "error: lifetime may not live long enough\n --> src/main.rs:2:5\n  |\n1 | fn shorten<'long: 'short, 'short>(v: &'short mut Vec<&'long str>) -> &'short mut Vec<&'short str> {\n  |            -----          ------ lifetime `'short` defined here\n  |            |\n  |            lifetime `'long` defined here\n2 |     v\n  |     ^ function was supposed to return data with lifetime `'long` but it is returning data with lifetime `'short`\n  |\n  = help: consider adding the following bound: `'short: 'long`\n  = note: requirement occurs because of a mutable reference to `Vec<&str>`\n  = note: mutable references are invariant over their type parameter\n  = help: see <https://doc.rust-lang.org/nomicon/subtyping.html> for more information about variance\n\nerror: aborting due to 1 previous error\n\n"
+  },
+  "6882b94070a53b85": {
+   "stdout": "Ben cannot pay 50\n30\n",
+   "stderr": ""
+  },
+  "68874880e02a2bff": {
+   "stdout": "",
+   "stderr": "error[E0499]: cannot borrow `p` as mutable more than once at a time\n  --> src/main.rs:16:18\n   |\n15 |     let first = p.next_word();\n   |                 - first mutable borrow occurs here\n16 |     let second = p.next_word();\n   |                  ^ second mutable borrow occurs here\n17 |     println!(\"{first:?} {second:?}\");\n   |                ----- first borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "68c0cd285b11dcc9": {
+   "stdout": "",
+   "stderr": "error[E0515]: cannot return reference to local variable `s`\n --> src/main.rs:3:5\n  |\n3 |     &s\n  |     ^^ returns a reference to data owned by the current function\n\nerror: aborting due to 1 previous error\n"
+  },
+  "6b3fbde0e0be2f39": {
+   "stdout": "&u8:         8 bytes\n&dyn Sensor: 16 bytes\n",
+   "stderr": ""
+  },
+  "6c2822d9d1be5fb4": {
+   "stdout": "212\n98.6\n",
+   "stderr": ""
+  },
+  "6cea9d4ce11374c2": {
+   "stdout": "start\nloading\n2\nleft\n",
+   "stderr": ""
+  },
+  "6cece856bf6f4729": {
+   "stdout": "3\n",
+   "stderr": ""
+  },
+  "6e8f70e51dba95e4": {
+   "stdout": "[70, 85, 91]\n3 items, first is 70\n",
+   "stderr": ""
+  },
+  "704b81b6c0ac3079": {
+   "stdout": "Ok(\"cache answered\")\nErr(\"archive took too long\")\n",
+   "stderr": ""
+  },
+  "708a0b5189122bc7": {
+   "stdout": "fuel is fine\nengine running\n",
+   "stderr": ""
+  },
+  "713cf8f8c07620f1": {
+   "stdout": "9 32 5\n",
+   "stderr": ""
+  },
+  "7250e77dde7dd6c9": {
+   "stdout": "300 44\n",
+   "stderr": ""
+  },
+  "74665091489d2cae": {
+   "stdout": "9\n8\n8\n",
+   "stderr": ""
+  },
+  "74f4a08c35f63411": {
+   "stdout": "2 4 10\n",
+   "stderr": ""
+  },
+  "75013f18f294db76": {
+   "stdout": "",
+   "stderr": "error[E0308]: mismatched types\n --> src/main.rs:6:18\n  |\n6 |     print_meters(height);\n  |     ------------ ^^^^^^ expected `Meters`, found `Feet`\n  |     |\n  |     arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:9:4\n  |\n9 | fn print_meters(m: Meters) {\n  |    ^^^^^^^^^^^^ ---------\n\nerror: aborting due to 1 previous error\n"
+  },
+  "766be5d66872dbd2": {
+   "stdout": "",
+   "stderr": "error[E0596]: cannot borrow data in an `Rc` as mutable\n --> src/main.rs:6:5\n  |\n6 |     list.push(3);\n  |     ^^^^ cannot borrow as mutable\n  |\n  = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Rc<Vec<i32>>`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "76d37f89d2f4f144": {
+   "stdout": "",
+   "stderr": "error[E0382]: borrow of moved value: `r`\n  --> src/main.rs:14:20\n   |\n12 |     let r = Robot { name: String::from(\"Bolt\") };\n   |         - move occurs because `r` has type `Robot`, which does not implement the `Copy` trait\n13 |     println!(\"{}\", r.retire());\n   |                      -------- `r` moved due to this method call\n14 |     println!(\"{}\", r.name);\n   |                    ^^^^^^ value borrowed here after move\n   |\nnote: `Robot::retire` takes ownership of the receiver `self`, which moves `r`\n  --> src/main.rs:6:15\n   |\n 6 |     fn retire(self) -> String {\n   |               ^^^^\n\nerror: aborting due to 1 previous error\n"
+  },
+  "78deacf385e09672": {
+   "stdout": "0\n1\n4\n",
+   "stderr": ""
+  },
+  "797e821ad9a877da": {
+   "stdout": "",
+   "stderr": "error[E0499]: cannot borrow `scores[_]` as mutable more than once at a time\n --> src/main.rs:5:13\n  |\n4 |     let a = &mut scores[i];\n  |             -------------- first mutable borrow occurs here\n5 |     let b = &mut scores[j];\n  |             ^^^^^^^^^^^^^^ second mutable borrow occurs here\n6 |     *a += *b;\n  |     -------- first borrow later used here\n  |\n  = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices\n\nerror: aborting due to 1 previous error\n"
+  },
+  "7a31c99b419d760c": {
+   "stdout": "",
+   "stderr": "error[E0616]: field `balance` of struct `Account` is private\n  --> src/main.rs:14:22\n   |\n14 |     println!(\"{}\", a.balance);\n   |                      ^^^^^^^ private field\n\nerror: aborting due to 1 previous error\n"
+  },
+  "7a5012e8e3facf43": {
+   "stdout": "u8             size  1  align 1\nu16            size  2  align 2\nu32            size  4  align 4\nf64            size  8  align 8\nchar           size  4  align 4\n(u8, u32)      size  8  align 4\n[u16; 3]       size  6  align 2\n",
+   "stderr": ""
+  },
+  "7b6d95f63f4848b0": {
+   "stdout": "12\n",
+   "stderr": ""
+  },
+  "7cf099968be33761": {
+   "stdout": "",
+   "stderr": "error[E0133]: dereference of raw pointer is unsafe and requires unsafe block\n --> src/main.rs:4:20\n  |\n4 |     println!(\"{}\", *p);\n  |                    ^^ dereference of raw pointer\n  |\n  = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior\n\nerror: aborting due to 1 previous error\n"
+  },
+  "7d1d047d4a5105b5": {
+   "stdout": "",
+   "stderr": "error: expected `;`, found `println`\n --> src/main.rs:2:22\n  |\n2 |     println!(\"First\")\n  |                      ^ help: add `;` here\n3 |     println!(\"Second\");\n  |     ------- unexpected token\n\nerror: aborting due to 1 previous error\n\n"
+  },
+  "7ed9d009a3fc26e6": {
+   "stdout": "hello Ben\nuser 7 does not exist\n",
+   "stderr": ""
+  },
+  "7fd640389f6d6652": {
+   "stdout": "12.6\n",
+   "stderr": ""
+  },
+  "800a71bdb654c5ef": {
+   "stdout": "3\n",
+   "stderr": ""
+  },
+  "8224696c7fd43c30": {
+   "stdout": "",
+   "stderr": "error[E0277]: `Rc<String>` cannot be sent between threads safely\n  --> src/main.rs:15:18\n   |\n15 |     must_be_send(&r);\n   |     ------------ ^^ `Rc<String>` cannot be sent between threads safely\n   |     |\n   |     required by a bound introduced by this call\n   |\n   = help: within `Robot`, the trait `Send` is not implemented for `Rc<String>`\nnote: required because it appears within the type `Label`\n  --> src/main.rs:4:5\n   |\n 3 | struct Label {\n 4 |     text: Rc<String>,\n   |     ^^^^^^^^^^^^^^^^ required by this field\nnote: required because it appears within the type `Robot`\n  --> src/main.rs:8:5\n   |\n 7 | struct Robot {\n 8 |     label: Label,\n   |     ^^^^^^^^^^^^ required by this field\nnote: required by a bound in `must_be_send`\n  --> src/main.rs:11:20\n   |\n11 | fn must_be_send<T: Send>(_: &T) {}\n   |                    ^^^^ required by this bound in `must_be_send`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "82efe4d113ab7378": {
+   "stdout": "Some(104) None\n",
+   "stderr": ""
+  },
+  "834e9aa3e1a281e7": {
+   "stdout": "",
+   "stderr": "error[E0597]: `line` does not live long enough\n  --> src/main.rs:9:34\n   |\n 8 |         let line = String::from(\"battery low\");\n   |             ---- binding `line` declared here\n 9 |         entry = Entry { message: &line };\n   |                                  ^^^^^ borrowed value does not live long enough\n10 |     }\n   |     - `line` dropped here while still borrowed\n11 |     println!(\"{}\", entry.message);\n   |                    ------------- borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "83600604e70c98e1": {
+   "stdout": "2\n",
+   "stderr": ""
+  },
+  "8383d85b84961160": {
+   "stdout": "2 hall\n3\n",
+   "stderr": ""
+  },
+  "83ae130dc3efac8f": {
+   "stdout": "Asha the brave\n",
+   "stderr": ""
+  },
+  "83f8b7321769605a": {
+   "stdout": "covers 12.0 square metres\ndo not drive in here\n",
+   "stderr": ""
+  },
+  "844bb185cb0819c6": {
+   "stdout": "{\"a\": 3, \"b\": 2, \"c\": 3}\n",
+   "stderr": ""
+  },
+  "863fb415472f9010": {
+   "stdout": "",
+   "stderr": "error[E0117]: only traits defined in the current crate can be implemented for types defined outside of the crate\n --> src/main.rs:5:1\n  |\n5 | impl Display for Vec<i32> {\n  | ^^^^^^^^^^^^^^^^^--------\n  |                  |\n  |                  `Vec` is not defined in the current crate\n  |\n  = note: impl doesn't have any local type before any uncovered type parameters\n  = note: for more information see https://doc.rust-lang.org/reference/items/implementations.html#orphan-rules\n  = note: define and implement a trait or new type instead\n\nerror: aborting due to 1 previous error\n"
+  },
+  "864df3111dc8ca30": {
+   "stdout": "[1, 36, 64, 169]\n",
+   "stderr": ""
+  },
+  "86d4976d990effa9": {
+   "stdout": "0101\n",
+   "stderr": ""
+  },
+  "875c5532b63a17e4": {
+   "stdout": "",
+   "stderr": "error[E0106]: missing lifetime specifier\n --> src/main.rs:1:37\n  |\n1 | fn find(text: &str, start: &str) -> &str {\n  |               ----         ----     ^ expected named lifetime parameter\n  |\n  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `text` or `start`\nhelp: consider introducing a named lifetime parameter\n  |\n1 | fn find<'a>(text: &'a str, start: &'a str) -> &'a str {\n  |        ++++        ++              ++          ++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "87b860bd364c4ba8": {
+   "stdout": "",
+   "stderr": "error[E0063]: missing field `y` in initializer of `Point`\n --> src/main.rs:7:13\n  |\n7 |     let p = Point { x: 1 };\n  |             ^^^^^ missing `y`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "88f66427880b4b8b": {
+   "stdout": "+-------+\n| RUST  |\n+-------+\n",
+   "stderr": ""
+  },
+  "892a020c3ebda6bd": {
+   "stdout": "",
+   "stderr": ""
+  },
+  "893426df1e201bae": {
+   "stdout": "adding 3 numbers\n6\nadding 5 numbers\n50\n",
+   "stderr": ""
+  },
+  "895ec297d6cce04a": {
+   "stdout": "true\nfalse\nAccount { owner: \"Asha\", balance: 300 }\n",
+   "stderr": ""
+  },
+  "89b89d9f595f0168": {
+   "stdout": "speed 50\nspeed 0\n",
+   "stderr": ""
+  },
+  "8a4332f955df479f": {
+   "stdout": "",
+   "stderr": "error[E0614]: type `MyBox<{integer}>` cannot be dereferenced\n --> src/main.rs:5:20\n  |\n5 |     println!(\"{}\", *b + 1);\n  |                    ^^ can't be dereferenced\n\nerror: aborting due to 1 previous error\n"
+  },
+  "8b1fadefa8587408": {
+   "stdout": "12\n",
+   "stderr": ""
+  },
+  "8c52a67891e9ff84": {
+   "stdout": "Bolt: x=3 battery=95%\nBolt has retired\n",
+   "stderr": ""
+  },
+  "8c7b05cc3886a157": {
+   "stdout": "3 rest 2\n3 rest 2\n",
+   "stderr": ""
+  },
+  "8c9b06f2531cc3b5": {
+   "stdout": "",
+   "stderr": "error[E0506]: cannot assign to `x` because it is borrowed\n --> src/main.rs:4:5\n  |\n3 |     let r = &x;\n  |             -- `x` is borrowed here\n4 |     x = 6;\n  |     ^^^^^ `x` is assigned to here but it was already borrowed\n5 |     println!(\"{r}\");\n  |                - borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "8dc66d6d5169e53b": {
+   "stdout": "A 65\né 233\nC\n",
+   "stderr": ""
+  },
+  "8dd824fc4f58233a": {
+   "stdout": "3...\n2...\n1...\nLift off\n",
+   "stderr": ""
+  },
+  "8dfc9fb7033cbded": {
+   "stdout": "13\n",
+   "stderr": ""
+  },
+  "8ebc0aa9ce88732e": {
+   "stdout": "working on 12\n144\n144\n",
+   "stderr": ""
+  },
+  "8f4ff5d04e8cf7d2": {
+   "stdout": "-2 to 9\n",
+   "stderr": ""
+  },
+  "8faf664109327af4": {
+   "stdout": "",
+   "stderr": "error[E0603]: function `start` is private\n --> src/main.rs:6:13\n  |\n6 |     engine::start();\n  |             ^^^^^ private function\n  |\nnote: the function `start` is defined here\n --> src/main.rs:2:5\n  |\n2 |     fn start() {}\n  |     ^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n"
+  },
+  "8ffd3f4659d5f80d": {
+   "stdout": "10\n",
+   "stderr": ""
+  },
+  "9135b4c4b1d46001": {
+   "stdout": "Ok(5)\n",
+   "stderr": ""
+  },
+  "9258fdf723b74e1d": {
+   "stdout": "",
+   "stderr": "error[E0277]: the trait bound `&str: Area` is not satisfied\n  --> src/main.rs:10:27\n   |\n10 |     println!(\"{}\", double(&\"a word\"));\n   |                    ------ ^^^^^^^^^ the trait `Area` is not implemented for `&str`\n   |                    |\n   |                    required by a bound introduced by this call\n   |\nhelp: this trait has no implementations, consider adding one\n  --> src/main.rs:1:1\n   |\n 1 | trait Area {\n   | ^^^^^^^^^^\nnote: required by a bound in `double`\n  --> src/main.rs:5:24\n   |\n 5 | fn double(shape: &impl Area) -> f64 {\n   |                        ^^^^ required by this bound in `double`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "928e47b0b8788165": {
+   "stdout": "",
+   "stderr": "error[E0382]: use of moved value: `farewell`\n --> src/main.rs:5:5\n  |\n4 |     farewell();\n  |     ---------- `farewell` moved due to this call\n5 |     farewell();\n  |     ^^^^^^^^ value used here after move\n  |\nnote: closure cannot be invoked more than once because it moves the variable `name` out of its environment\n --> src/main.rs:3:28\n  |\n3 |     let farewell = || drop(name);\n  |                            ^^^^\nnote: this value implements `FnOnce`, which causes it to be moved when called\n --> src/main.rs:4:5\n  |\n4 |     farewell();\n  |     ^^^^^^^^\n\nerror: aborting due to 1 previous error\n"
+  },
+  "93a2954c0719c749": {
+   "stdout": "100\n",
+   "stderr": ""
+  },
+  "93ca855f90899d78": {
+   "stdout": "2\n",
+   "stderr": ""
+  },
+  "94cf7ef41d1911a7": {
+   "stdout": "",
+   "stderr": "error[E0502]: cannot borrow `words` as mutable because it is also borrowed as immutable\n --> src/main.rs:5:13\n  |\n3 |       for w in &words {\n  |       -        ------\n  |       |        |\n  |       |        immutable borrow occurs here\n  |  _____|        immutable borrow later used here\n  | |\n4 | |         if w.len() == 3 {\n5 | |             words.push(format!(\"{w}!\"));\n  | |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n6 | |         }\n7 | |     }\n  | |_____- this for loop borrows `words` immutably, preventing mutation within its body\n  |\n  = help: consider using an index-based loop instead, or collecting modifications into a separate collection\n\nerror: aborting due to 1 previous error\n"
+  },
+  "961c7dfc06b72ffd": {
+   "stdout": "",
+   "stderr": "error[E0308]: mismatched types\n --> src/main.rs:5:47\n  |\n5 | fn rectangle_area(width: u32, height: u32) -> u32 {\n  |    --------------                             ^^^ expected `u32`, found `()`\n  |    |\n  |    implicitly returns `()` as its body has no tail or `return` expression\n6 |     width * height;\n  |                   - help: remove this semicolon to return this value\n\nerror: aborting due to 1 previous error\n"
+  },
+  "976f53b0b56c7714": {
+   "stdout": "",
+   "stderr": "error[E0373]: closure may outlive the current function, but it borrows `data`, which is owned by the current function\n --> src/main.rs:5:32\n  |\n5 |     let worker = thread::spawn(|| {\n  |                                ^^ may outlive borrowed value `data`\n6 |         println!(\"{data:?}\");\n  |                    ---- `data` is borrowed here\n  |\nnote: function requires argument type to outlive `'static`\n --> src/main.rs:5:18\n  |\n5 |       let worker = thread::spawn(|| {\n  |  __________________^\n6 | |         println!(\"{data:?}\");\n7 | |     });\n  | |______^\nhelp: to force the closure to take ownership of `data` (and any other referenced variables), use the `move` keyword\n  |\n5 |     let worker = thread::spawn(move || {\n  |                                ++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "978496844b898045": {
+   "stdout": "144\n",
+   "stderr": ""
+  },
+  "99c53eab5b9b9917": {
+   "stdout": "([1, 2], [3, 4])\n",
+   "stderr": ""
+  },
+  "9afb630a0db0ae49": {
+   "stdout": "",
+   "stderr": "error[E0597]: `x` does not live long enough\n --> src/main.rs:5:13\n  |\n4 |         let x = 5;\n  |             - binding `x` declared here\n5 |         r = &x;\n  |             ^^ borrowed value does not live long enough\n6 |     }\n  |     - `x` dropped here while still borrowed\n7 |     println!(\"{r}\");\n  |                - borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "9b175a5cde1e617e": {
+   "stdout": "coffee\n",
+   "stderr": ""
+  },
+  "9bf9a24f9dddeeab": {
+   "stdout": "",
+   "stderr": "warning: this creates a dangling pointer because temporary `CString` is dropped at end of statement\n --> src/main.rs:4:56\n  |\n4 |     let p: *const c_char = CString::new(\"hi\").unwrap().as_ptr();\n  |                            --------------------------- ^^^^^^ pointer created here\n  |                            |\n  |                            this `CString` is dropped at end of statement\n  |\n  = help: bind the `CString` to a variable such that it outlives the pointer returned by `as_ptr`\n  = note: a dangling pointer is safe, but dereferencing one is undefined behavior\n  = note: returning a pointer to a local variable will always result in a dangling pointer\n  = note: for more information, see <https://doc.rust-lang.org/reference/destructors.html>\n  = note: `#[warn(dangling_pointers_from_temporaries)]` on by default\n\nwarning: 1 warning emitted\n\n"
+  },
+  "9bfd5dfb65609372": {
+   "stdout": "---------\n| hello |\n---------\n------\n| 42 |\n------\n",
+   "stderr": ""
+  },
+  "9c124f13c01093d9": {
+   "stdout": "[0, 10, 20]\n",
+   "stderr": ""
+  },
+  "9cc8b73ca6098461": {
+   "stdout": "Meters(6.0) SquareMeters(9.0)\n",
+   "stderr": ""
+  },
+  "9d475d4d18e91697": {
+   "stdout": "12 bytes\na at 0, b at 4, c at 8\n",
+   "stderr": ""
+  },
+  "9db9920abf640c2c": {
+   "stdout": "",
+   "stderr": "error[E0106]: missing lifetime specifier\n --> src/main.rs:6:14\n  |\n6 | fn make() -> &String {\n  |              ^ expected named lifetime parameter\n  |\n  = help: this function's return type contains a borrowed value, but there is no value for it to be borrowed from\nhelp: consider using the `'static` lifetime, but this is uncommon unless you're returning a borrowed value from a `const` or a `static`\n  |\n6 | fn make() -> &'static String {\n  |               +++++++\nhelp: instead, you are more likely to want to return an owned value\n  |\n6 - fn make() -> &String {\n6 + fn make() -> String {\n  |\n\nerror: aborting due to 1 previous error\n"
+  },
+  "9ea4589c6fc902b0": {
+   "stdout": "",
+   "stderr": ""
+  },
+  "9fa410fe0614f990": {
+   "stdout": "6\n25\ntrue\n",
+   "stderr": ""
+  },
+  "a021b33afb68359d": {
+   "stdout": "3 2 1 \n",
+   "stderr": ""
+  },
+  "a0ad475080da67f8": {
+   "stdout": "worked: true\n",
+   "stderr": ""
+  },
+  "a0ae769bd665c315": {
+   "stdout": "",
+   "stderr": "error[E0716]: temporary value dropped while borrowed\n --> src/main.rs:2:16\n  |\n2 |     let word = String::from(\" hi \").trim();\n  |                ^^^^^^^^^^^^^^^^^^^^       - temporary value is freed at the end of this statement\n  |                |\n  |                creates a temporary value which is freed while still in use\n3 |     println!(\"{word}\");\n  |                ---- borrow later used here\n  |\nhelp: consider using a `let` binding to create a longer lived value\n  |\n2 ~     let binding = String::from(\" hi \");\n3 ~     let word = binding.trim();\n  |\n\nerror: aborting due to 1 previous error\n"
+  },
+  "a24c8cee445dd15b": {
+   "stdout": "",
+   "stderr": "\nthread 'main' panicked at src/main.rs:3:25:\nend byte index 1 is not a char boundary; it is inside 'é' (bytes 0..2 of string)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  "a36c6e903261aab7": {
+   "stdout": "",
+   "stderr": "error[E0382]: use of moved value: `word`\n --> src/main.rs:4:15\n  |\n2 |     let word = String::from(\"hey\");\n  |         ---- move occurs because `word` has type `String`, which does not implement the `Copy` trait\n3 |     for _ in 0..2 {\n  |     ------------- inside of this loop\n4 |         shout(word);\n  |               ^^^^ value moved here, in previous iteration of loop\n  |\nnote: consider changing this parameter type in function `shout` to borrow instead if owning the value isn't necessary\n --> src/main.rs:8:13\n  |\n8 | fn shout(w: String) {\n  |    -----    ^^^^^^ this parameter takes ownership of the value\n  |    |\n  |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n4 |         shout(word.clone());\n  |                   ++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "a3d6eed73413995e": {
+   "stdout": "Some(2)\nSome(2), 1 left\nSome(\"hi\")\n",
+   "stderr": ""
+  },
+  "a498722ed84e68be": {
+   "stdout": "9\n",
+   "stderr": ""
+  },
+  "a5dbb3b4f888023a": {
+   "stdout": "",
+   "stderr": "error[E0599]: no method named `spin` found for struct `Motor<Safe>` in the current scope\n  --> src/main.rs:29:10\n   |\n 4 | struct Motor<State> {\n   | ------------------- method `spin` not found for this struct\n...\n29 |     cold.spin(500);\n   |          ^^^^ method not found in `Motor<Safe>`\n   |\n   = note: the method was found for `Motor<Armed>`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "a64d10fb8d77972d": {
+   "stdout": "3 7 shared text 11\n",
+   "stderr": ""
+  },
+  "a6e774a41c3a6314": {
+   "stdout": "clean line\na    b\n",
+   "stderr": ""
+  },
+  "a6f261ce5c370eff": {
+   "stdout": "",
+   "stderr": ""
+  },
+  "a8af24d3181c2a3a": {
+   "stdout": "17\n",
+   "stderr": ""
+  },
+  "aa3f7bd3b76cad89": {
+   "stdout": "",
+   "stderr": "error[E0382]: borrow of moved value: `name`\n --> src/main.rs:5:16\n  |\n2 |     let name = String::from(\"Rust\");\n  |         ---- move occurs because `name` has type `String`, which does not implement the `Copy` trait\n3 |     let other = name;\n  |                 ---- value moved here\n4 |     println!(\"{other}\");\n5 |     println!(\"{name}\");\n  |                ^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let other = name.clone();\n  |                     ++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "aa483a296a968c40": {
+   "stdout": "",
+   "stderr": "error[E0382]: borrow of moved value: `a`\n --> src/main.rs:5:16\n  |\n2 |     let a = String::from(\"hello\");\n  |         - move occurs because `a` has type `String`, which does not implement the `Copy` trait\n3 |     let b = a;\n  |             - value moved here\n4 |     println!(\"{b}\");\n5 |     println!(\"{a}\");\n  |                ^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let b = a.clone();\n  |              ++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "aa909e1527197ec6": {
+   "stdout": "3\n",
+   "stderr": ""
+  },
+  "acc84cedbd1a5ebe": {
+   "stdout": "125250 + 375250 = 500500\nstill mine: 1000 numbers\n",
+   "stderr": ""
+  },
+  "ad5751e7b2a2859e": {
+   "stdout": "",
+   "stderr": "error[E0596]: cannot borrow `*list` as mutable, as it is behind a `&` reference\n --> src/main.rs:2:5\n  |\n2 |     list.push(1);\n  |     ^^^^ `list` is a `&` reference, so it cannot be borrowed as mutable\n  |\nhelp: consider changing this to be a mutable reference\n  |\n1 | fn add(list: &mut Vec<i32>) {\n  |               +++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "ad6939b86c2e0797": {
+   "stdout": "&u8          8\n&[u8; 100]   8\n&[u8]        16\n&str         16\n&dyn Display 16\nBox<str>     16\n",
+   "stderr": ""
+  },
+  "ad7fcd04c706febe": {
+   "stdout": "[10, 2, 30, 4, 5]\n",
+   "stderr": ""
+  },
+  "ae6820c2aab79c5c": {
+   "stdout": "",
+   "stderr": "error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let first = &v[0];\n  |                  - immutable borrow occurs here\n4 |     v.push(3);\n  |     ^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"{first}\");\n  |                ----- immutable borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "afdfb1da24c4862d": {
+   "stdout": "That is $19.95\n6 characters\n",
+   "stderr": ""
+  },
+  "b0744b65dd8fcc00": {
+   "stdout": "20 10 1\n",
+   "stderr": ""
+  },
+  "b1bc9fe250eaa144": {
+   "stdout": "",
+   "stderr": "error[E0040]: explicit use of destructor method\n  --> src/main.rs:11:7\n   |\n11 |     g.drop();\n   |       ^^^^ explicit destructor calls not allowed\n   |\nhelp: consider using `drop` function\n   |\n11 -     g.drop();\n11 +     drop(g);\n   |\n\nerror: aborting due to 1 previous error\n"
+  },
+  "b4a94bcc6bfa7a93": {
+   "stdout": "Some(3.0)\nSome(2.5)\nNone\n",
+   "stderr": ""
+  },
+  "b56c1e20190d67d0": {
+   "stdout": "",
+   "stderr": "warning: unused `Result` that must be used\n --> src/main.rs:2:5\n  |\n2 |     std::fs::remove_file(\"old.txt\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |\n  = note: this `Result` may be an `Err` variant, which should be handled\n  = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default\nhelp: use `let _ = ...` to ignore the resulting value\n  |\n2 |     let _ = std::fs::remove_file(\"old.txt\");\n  |     +++++++\n\nwarning: 1 warning emitted\n\n"
+  },
+  "b5e534609399330a": {
+   "stdout": "false\ntrue\n",
+   "stderr": ""
+  },
+  "b6d4d2529fae3449": {
+   "stdout": "round 1\nround 2\nround 3\n",
+   "stderr": ""
+  },
+  "b7274c7b7f45fc8e": {
+   "stdout": "welcome, asha@example.com\n\"nobody\" is not an email address\n",
+   "stderr": ""
+  },
+  "b748506231850d65": {
+   "stdout": "owners: 1\nkitchen, kitchen, owners: 3\nowners: 2\n",
+   "stderr": ""
+  },
+  "b748e3776c1aa852": {
+   "stdout": "",
+   "stderr": "error[E0072]: recursive type `Node` has infinite size\n --> src/main.rs:1:1\n  |\n1 | struct Node {\n  | ^^^^^^^^^^^\n2 |     value: i32,\n3 |     next: Option<Node>,\n  |                  ---- recursive without indirection\n  |\nhelp: insert some indirection (e.g., a `Box`, `Rc`, or `&`) to break the cycle\n  |\n3 |     next: Option<Box<Node>>,\n  |                  ++++    +\n\nerror: aborting due to 1 previous error\n"
+  },
+  "b81c52f53ebfa0a2": {
+   "stdout": "",
+   "stderr": "error[E0373]: closure may outlive the current function, but it borrows `n`, which is owned by the current function\n --> src/main.rs:3:5\n  |\n3 |     || {\n  |     ^^ may outlive borrowed value `n`\n4 |         n += step;\n  |         - `n` is borrowed here\n  |\nnote: closure is returned here\n --> src/main.rs:3:5\n  |\n3 | /     || {\n4 | |         n += step;\n5 | |         n\n6 | |     }\n  | |_____^\nhelp: to force the closure to take ownership of `n` (and any other referenced variables), use the `move` keyword\n  |\n3 |     move || {\n  |     ++++\n\nerror[E0373]: closure may outlive the current function, but it borrows `step`, which is owned by the current function\n --> src/main.rs:3:5\n  |\n3 |     || {\n  |     ^^ may outlive borrowed value `step`\n4 |         n += step;\n  |              ---- `step` is borrowed here\n  |\nnote: closure is returned here\n --> src/main.rs:3:5\n  |\n3 | /     || {\n4 | |         n += step;\n5 | |         n\n6 | |     }\n  | |_____^\nhelp: to force the closure to take ownership of `step` (and any other referenced variables), use the `move` keyword\n  |\n3 |     move || {\n  |     ++++\n\nerror: aborting due to 2 previous errors\n"
+  },
+  "b8a6918096c0eda1": {
+   "stdout": "ok: 1 + 1 == 2\nok: name.len() == 4\nFAILED: name.starts_with('X')\n",
+   "stderr": ""
+  },
+  "b979f02a75549f0c": {
+   "stdout": "",
+   "stderr": "error[E0308]: mismatched types\n --> src/main.rs:4:14\n  |\n2 |     let mut apples = 5;\n  |                      - expected due to this value\n3 |     println!(\"{apples}\");\n4 |     apples = \"five\";\n  |              ^^^^^^ expected integer, found `&str`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "b9e9d9454e200c76": {
+   "stdout": "",
+   "stderr": "error[E0373]: closure may outlive the current function, but it borrows `n`, which is owned by the current function\n --> src/main.rs:2:5\n  |\n2 |     |x| x + n\n  |     ^^^     - `n` is borrowed here\n  |     |\n  |     may outlive borrowed value `n`\n  |\nnote: closure is returned here\n --> src/main.rs:2:5\n  |\n2 |     |x| x + n\n  |     ^^^^^^^^^\nhelp: to force the closure to take ownership of `n` (and any other referenced variables), use the `move` keyword\n  |\n2 |     move |x| x + n\n  |     ++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "ba03456cc0b31e49": {
+   "stdout": "",
+   "stderr": "error[E0369]: binary operation `>` cannot be applied to type `&T`\n --> src/main.rs:4:17\n  |\n4 |         if item > best {\n  |            ---- ^ ---- &T\n  |            |\n  |            &T\n  |\nhelp: consider restricting type parameter `T` with trait `PartialOrd`\n  |\n1 | fn largest<T: std::cmp::PartialOrd>(items: &[T]) -> &T {\n  |             ++++++++++++++++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "bc8d001955c7899e": {
+   "stdout": "second writer? false\n[1, 2]\n",
+   "stderr": ""
+  },
+  "bdf722ef8a227f58": {
+   "stdout": "pin 13 is high\n1 bytes\n",
+   "stderr": ""
+  },
+  "be3439d3ca28d688": {
+   "stdout": "9\n",
+   "stderr": ""
+  },
+  "be3da7c5d4dfc9d0": {
+   "stdout": "",
+   "stderr": "error[E0507]: cannot move out of `user.name` which is behind a shared reference\n --> src/main.rs:6:5\n  |\n6 |     user.name\n  |     ^^^^^^^^^ move occurs because `user.name` has type `String`, which does not implement the `Copy` trait\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n6 |     user.name.clone()\n  |              ++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "c07cec071f478869": {
+   "stdout": "\"mine\"\n[1, 2]\n",
+   "stderr": ""
+  },
+  "c105e355f7a64657": {
+   "stdout": "",
+   "stderr": "\nthread 'main' panicked at src/main.rs:4:16:\nattempt to add with overflow\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  "c13caee3c8ec8354": {
+   "stdout": "Hello world!\n12 bytes, room for 20\n",
+   "stderr": ""
+  },
+  "c24281f90e5f3c36": {
+   "stdout": "",
+   "stderr": "\nthread 'main' panicked at src/main.rs:6:27:\nRefCell already borrowed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  "c3e45a71ea5a3f63": {
+   "stdout": "[\"one\", \"two\", \"one!\", \"two!\"]\n",
+   "stderr": ""
+  },
+  "c5d78e14aa6e1d0e": {
+   "stdout": "",
+   "stderr": "error[E0061]: this function takes 2 arguments but 1 argument was supplied\n --> src/main.rs:6:20\n  |\n6 |     println!(\"{}\", add(1));\n  |                    ^^^--- argument #2 of type `i32` is missing\n  |\nnote: function defined here\n --> src/main.rs:1:4\n  |\n1 | fn add(a: i32, b: i32) -> i32 {\n  |    ^^^         ------\nhelp: provide the argument\n  |\n6 |     println!(\"{}\", add(1, /* i32 */));\n  |                         +++++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "c619740fac0da202": {
+   "stdout": "\nrunning 1 test\ntest one_wild_value_is_ignored ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+   "stderr": ""
+  },
+  "c6f245cf39e4eafd": {
+   "stdout": "no such person\n",
+   "stderr": ""
+  },
+  "c72db9e1a26ba83e": {
+   "stdout": "hand belongs to arm\narm has 1 child\nfreed arm\nfreed hand\n",
+   "stderr": ""
+  },
+  "c8dc49e29ac1509e": {
+   "stdout": "Some('w')\nNone\n",
+   "stderr": ""
+  },
+  "c8e96aedeb54dccb": {
+   "stdout": "Some(\"hippopotamus\")\n",
+   "stderr": ""
+  },
+  "c909c98629dd7f02": {
+   "stdout": "2262 primes below 20000\n",
+   "stderr": ""
+  },
+  "c99e8b2c9a1b13c7": {
+   "stdout": "0.1.0\n1.9.3\n1.10.0\n",
+   "stderr": ""
+  },
+  "c9c31b1cd1ddd4cb": {
+   "stdout": "",
+   "stderr": "error[E0384]: cannot assign twice to immutable variable `x`\n --> src/main.rs:4:5\n  |\n2 |     let x = 1;\n  |         - first assignment to `x`\n3 |     println!(\"{x}\");\n4 |     x = 2;\n  |     ^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut x = 1;\n  |         +++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "cbed6f4f9d168278": {
+   "stdout": "word ends at 5\n",
+   "stderr": ""
+  },
+  "cc146d992c2e5d10": {
+   "stdout": ". . O \n. X . \n. . . \n",
+   "stderr": ""
+  },
+  "cde571e9d531fb0c": {
+   "stdout": "3: [\"ant\", \"bee\", \"eel\"]\n4: [\"crab\", \"deer\"]\n",
+   "stderr": ""
+  },
+  "cecccfb095d4ca6c": {
+   "stdout": "",
+   "stderr": "error[E0432]: unresolved import `std::collections::HashMapp`\n --> src/main.rs:1:5\n  |\n1 | use std::collections::HashMapp;\n  |     ^^^^^^^^^^^^^^^^^^--------\n  |                       |\n  |                       no `HashMapp` in `collections`\n  |\nhelp: a similar name exists in the module\n  |\n1 - use std::collections::HashMapp;\n1 + use std::collections::HashMap;\n  |\n\nerror: aborting due to 1 previous error\n"
+  },
+  "cf76a50e38fc94bd": {
+   "stdout": "Some(4)\n",
+   "stderr": ""
+  },
+  "d0ac5b348b9349cf": {
+   "stdout": "ordered, 1 bytes\n",
+   "stderr": ""
+  },
+  "d23415f8976dd9af": {
+   "stdout": "[110, 260, 90]\n",
+   "stderr": ""
+  },
+  "d24114c16aeccd59": {
+   "stdout": "[(1, 1), (1, 2), (2, 1), (2, 2)]\n",
+   "stderr": ""
+  },
+  "d280d8d234ae258b": {
+   "stdout": "",
+   "stderr": "error[E0004]: non-exhaustive patterns: `None` not covered\n --> src/main.rs:3:11\n  |\n3 |     match n {\n  |           ^ pattern `None` not covered\n  |\nnote: `Option<i32>` defined here\n --> /rustc/library/core/src/option.rs:598:0\n ::: /rustc/library/core/src/option.rs:602:4\n  |\n  = note: not covered\n  = note: the matched value is of type `Option<i32>`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n  |\n4 ~         Some(x) => println!(\"{x}\"),\n5 ~         None => todo!(),\n  |\n\nerror: aborting due to 1 previous error\n"
+  },
+  "d3106bf246932fa3": {
+   "stdout": "3 hi!\n",
+   "stderr": ""
+  },
+  "d5902083f05cd7c6": {
+   "stdout": "",
+   "stderr": "error[E0597]: `short` does not live long enough\n  --> src/main.rs:9:25\n   |\n 6 |     let mut words: Vec<&'static str> = vec![\"for ever\"];\n   |                    ----------------- type annotation requires that `short` is borrowed for `'static`\n 7 |     {\n 8 |         let short = String::from(\"short\");\n   |             ----- binding `short` declared here\n 9 |         add(&mut words, &short);\n   |                         ^^^^^^ borrowed value does not live long enough\n10 |     }\n   |     - `short` dropped here while still borrowed\n\nerror: aborting due to 1 previous error\n"
+  },
+  "d5f4af3932f49eeb": {
+   "stdout": "echo: hello\necho: world\n",
+   "stderr": ""
+  },
+  "d663e9f7bda1683b": {
+   "stdout": "",
+   "stderr": "error[E0308]: mismatched types\n --> src/main.rs:9:18\n  |\n9 |     let x: u64 = half(8);\n  |            ---   ^^^^^^^ expected `u64`, found `u32`\n  |            |\n  |            expected due to this\n  |\nhelp: you can convert a `u32` to a `u64`\n  |\n9 |     let x: u64 = half(8).into();\n  |                         +++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "d6a3c4f363dd1960": {
+   "stdout": "4 again\n7 again\n3 different numbers\n",
+   "stderr": ""
+  },
+  "d9c0a3f3920b3a9a": {
+   "stdout": "Asha\n5\n2.33\n[    Asha]\n{ and }\n",
+   "stderr": ""
+  },
+  "da6fceef81128fe9": {
+   "stdout": "",
+   "stderr": "error[E0308]: mismatched types\n --> src/main.rs:5:32\n  |\n5 |     let sensors = vec![Camera, Lidar];\n  |                                ^^^^^ expected `Camera`, found `Lidar`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "dab49d91e2dc5a7d": {
+   "stdout": "42\n",
+   "stderr": ""
+  },
+  "dbce58295a195295": {
+   "stdout": "1\nSome(4)\n",
+   "stderr": ""
+  },
+  "dcaf162eaf5be0cd": {
+   "stdout": "",
+   "stderr": "error[E0308]: mismatched types\n --> src/main.rs:5:22\n  |\n5 |     let wrong: i64 = count;\n  |                ---   ^^^^^ expected `i64`, found `i32`\n  |                |\n  |                expected due to this\n  |\nhelp: you can convert an `i32` to an `i64`\n  |\n5 |     let wrong: i64 = count.into();\n  |                           +++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "dcd64e2eae4d8df8": {
+   "stdout": "go now\n",
+   "stderr": ""
+  },
+  "dcfbbf3c02ac0264": {
+   "stdout": "",
+   "stderr": "error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable\n --> src/main.rs:4:5\n  |\n3 |     let first = &list[0];\n  |                  ---- immutable borrow occurs here\n4 |     list.push(4);\n  |     ^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"{first}\");\n  |                ----- immutable borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "dd8eaabc1a788e06": {
+   "stdout": "[1, 2, 3] adds up to 6\n",
+   "stderr": ""
+  },
+  "dda504f608ca79c6": {
+   "stdout": "",
+   "stderr": "error[E0502]: cannot borrow `r` as mutable because it is also borrowed as immutable\n  --> src/main.rs:19:5\n   |\n18 |     let name = r.name();\n   |                - immutable borrow occurs here\n19 |     r.walk();\n   |     ^^^^^^^^ mutable borrow occurs here\n20 |     println!(\"{name} walked {}\", r.steps);\n   |                ---- immutable borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "df3148c88e39badf": {
+   "stdout": "12\n30\n7\n",
+   "stderr": ""
+  },
+  "df8f8bd8dfebb16b": {
+   "stdout": "1\n2\nfizz\n4\nbuzz\nfizz\n7\n8\nfizz\nbuzz\n11\nfizz\n13\n14\nfizzbuzz\n",
+   "stderr": ""
+  },
+  "e0278d3518471421": {
+   "stdout": "",
+   "stderr": "error[E0499]: cannot borrow `*list` as mutable more than once at a time\n --> src/main.rs:2:29\n  |\n1 | fn split(list: &mut [i32], mid: usize) -> (&mut [i32], &mut [i32]) {\n  |                - let's call the lifetime of this reference `'1`\n2 |     (&mut list[..mid], &mut list[mid..])\n  |     ------------------------^^^^--------\n  |     |     |                 |\n  |     |     |                 second mutable borrow occurs here\n  |     |     first mutable borrow occurs here\n  |     returning this value requires that `*list` is borrowed for `'1`\n  |\n  = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices\n\nerror: aborting due to 1 previous error\n"
+  },
+  "e29a6cad9ce04c0b": {
+   "stdout": "[\"Ben\", \"Chen\", \"asha\"]\n[\"asha\", \"Ben\", \"Chen\"]\n[97, 88, 42]\n",
+   "stderr": ""
+  },
+  "e2ffcc0d71a7030b": {
+   "stdout": "[\"ok\"]\n",
+   "stderr": ""
+  },
+  "e42731812bcbbeac": {
+   "stdout": "Some(30)\ntrue\nSome(2)\n[25, 30]\nday 0: 21\nday 1: 25\n2 rises\nSome(\"ccc\")\n120\n",
+   "stderr": ""
+  },
+  "e43e21971e88d7f8": {
+   "stdout": "Gala A: 5 at 2.5, ripe: true\n",
+   "stderr": ""
+  },
+  "e4a8ab62701fa912": {
+   "stdout": "",
+   "stderr": "error[E0277]: `Rc<std::sync::Mutex<i32>>` cannot be sent between threads safely\n  --> src/main.rs:8:27\n   |\n 8 |       let t = thread::spawn(move || {\n   |               ------------- ^------\n   |               |             |\n   |  _____________|_____________within this `{closure@src/main.rs:8:27: 8:34}`\n   | |             |\n   | |             required by a bound introduced by this call\n 9 | |         *c.lock().unwrap() += 1;\n10 | |     });\n   | |_____^ `Rc<std::sync::Mutex<i32>>` cannot be sent between threads safely\n   |\n   = help: within `{closure@src/main.rs:8:27: 8:34}`, the trait `Send` is not implemented for `Rc<std::sync::Mutex<i32>>`\nnote: required because `c` is used within this closure\n  --> src/main.rs:9:10\n   |\n 9 |         *c.lock().unwrap() += 1;\n   |          ^\nnote: required by a bound in `spawn`\n  --> /rustc/library/std/src/thread/functions.rs:125:0\n\nerror: aborting due to 1 previous error\n"
+  },
+  "e4b59b9098a694c1": {
+   "stdout": "brightness 100\nNone\nbrightness 35\n",
+   "stderr": ""
+  },
+  "e4e5b341204594ad": {
+   "stdout": "start: room for 0\nafter  1 items: room for 4\nafter  5 items: room for 8\nafter  9 items: room for 16\nafter 17 items: room for 32\n",
+   "stderr": ""
+  },
+  "e5069eb29cd701c8": {
+   "stdout": "43\n",
+   "stderr": ""
+  },
+  "e5c821a7ceb4b6a2": {
+   "stdout": "\"42\" Some(42)\n\"-7\" Some(-7)\n\"0\" Some(0)\n\"abc\" None\n\"\" None\n",
+   "stderr": ""
+  },
+  "e629cc8acd6af430": {
+   "stdout": "Ok(40)\nErr(\"speed must be 0 to 100, not 140\")\n",
+   "stderr": ""
+  },
+  "e6d4fe40ce4712a7": {
+   "stdout": "one two\none three\n",
+   "stderr": ""
+  },
+  "e7e05c27e192d09d": {
+   "stdout": "hello\n",
+   "stderr": ""
+  },
+  "e8b91a3992543590": {
+   "stdout": "",
+   "stderr": "error[E0204]: the trait `Copy` cannot be implemented for this type\n --> src/main.rs:2:8\n  |\n1 | #[derive(Clone, Copy)]\n  |                 ---- in this derive macro expansion\n2 | struct User {\n  |        ^^^^\n3 |     name: String,\n  |     ------------ this field does not implement `Copy`\n\nerror: aborting due to 1 previous error\n"
+  },
+  "e8f3e1ea9cc1db6c": {
+   "stdout": "A 2\nB 3\nA 1\nB 2\nB 1\n",
+   "stderr": ""
+  },
+  "e9c2fb366b8ae40e": {
+   "stdout": "0.30000000000000004\nfalse\ntrue\n",
+   "stderr": ""
+  },
+  "eae313e924c6e2d2": {
+   "stdout": "3 3\n",
+   "stderr": ""
+  },
+  "eb4982901bc9d31d": {
+   "stdout": "",
+   "stderr": "Error: Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n"
+  },
+  "edcb400725364766": {
+   "stdout": "a is at    0x7ffe7c8984f8\nb is at    0x7ffe7c8984fc\ntext is at 0x7ffe7c898500\nits letters are at 0x56352535fd60\n",
+   "stderr": ""
+  },
+  "ee4d75602dda533c": {
+   "stdout": "5\n0\n",
+   "stderr": ""
+  },
+  "ee6a12bd67acfb1e": {
+   "stdout": "Bolt, unit 7\n",
+   "stderr": ""
+  },
+  "eefe8d1ddee8e588": {
+   "stdout": "Hello, Rust!\n",
+   "stderr": ""
+  },
+  "ef553fd9d368148e": {
+   "stdout": "15\n15\n",
+   "stderr": ""
+  },
+  "ef59b5346e84c36f": {
+   "stdout": "",
+   "stderr": "error[E0384]: cannot assign twice to immutable variable `apples`\n --> src/main.rs:4:5\n  |\n2 |     let apples = 5;\n  |         ------ first assignment to `apples`\n3 |     println!(\"I have {apples} apples\");\n4 |     apples = 4;\n  |     ^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut apples = 5;\n  |         +++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "ef959b8ff25cc3af": {
+   "stdout": "",
+   "stderr": ""
+  },
+  "f037babbb3b8d006": {
+   "stdout": "0 1 2 \n0 1 2 3 \n",
+   "stderr": ""
+  },
+  "f10401c73595d506": {
+   "stdout": "8\n8\n",
+   "stderr": ""
+  },
+  "f245a71b31847719": {
+   "stdout": "Some(31)\nNone\nBen is 32\n2 people\n",
+   "stderr": ""
+  },
+  "f34b24d2e95ba51d": {
+   "stdout": "",
+   "stderr": "error[E0382]: borrow of moved value: `name`\n --> src/main.rs:7:16\n  |\n4 |     let name = String::from(\"Asha\");\n  |         ---- move occurs because `name` has type `String`, which does not implement the `Copy` trait\n5 |     let mut ages = HashMap::new();\n6 |     ages.insert(name, 28);\n  |                 ---- value moved here\n7 |     println!(\"{name}: {}\", ages[\"Asha\"]);\n  |                ^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n6 |     ages.insert(name.clone(), 28);\n  |                     ++++++++\n\nerror: aborting due to 1 previous error\n"
+  },
+  "f46c2899ee3cba03": {
+   "stdout": "Some(9)\nNone\n",
+   "stderr": ""
+  },
+  "f61906591424b0d3": {
+   "stdout": "true\nSome(5)\nNone\nNone\n",
+   "stderr": ""
+  },
+  "f625bc6b138f18cc": {
+   "stdout": "",
+   "stderr": ""
+  },
+  "f699168f302050d2": {
+   "stdout": "chapter one, chapter one, chapter one\n",
+   "stderr": ""
+  },
+  "f6f39dca84e07f99": {
+   "stdout": "0\n255\nNone\n",
+   "stderr": ""
+  },
+  "f8db2e9f80e0fc17": {
+   "stdout": "",
+   "stderr": "error[E0515]: cannot return reference to temporary value\n --> src/main.rs:4:5\n  |\n4 |     &lock.lock().unwrap()\n  |     ^--------------------\n  |     ||\n  |     |temporary value created here\n  |     returns a reference to data owned by the current function\n\nerror: aborting due to 1 previous error\n"
+  },
+  "f95e1eb35dbb6d53": {
+   "stdout": "true false\n",
+   "stderr": ""
+  },
+  "f99d322dfbc7a28e": {
+   "stdout": "",
+   "stderr": "error[E0072]: recursive type `Expr` has infinite size\n --> src/main.rs:1:1\n  |\n1 | enum Expr {\n  | ^^^^^^^^^\n2 |     Number(f64),\n3 |     Add(Expr, Expr),\n  |         ---- recursive without indirection\n  |\nhelp: insert some indirection (e.g., a `Box`, `Rc`, or `&`) to break the cycle\n  |\n3 |     Add(Box<Expr>, Expr),\n  |         ++++    +\n\nerror: aborting due to 1 previous error\n"
+  },
+  "fa3c49c573cc6f60": {
+   "stdout": "Some(1)\nSome(\"a\")\nNone\n",
+   "stderr": ""
+  },
+  "fad5d54a2ce2fc98": {
+   "stdout": "u32            4\nOption<u32>    8\nNonZeroU32     4\nOption<that>   4\nOption<bool>   1\nOption<&u8>    8\nOption<String> 24\n",
+   "stderr": ""
+  },
+  "faf58caae3550a0f": {
+   "stdout": "Dr Asha\n",
+   "stderr": ""
+  },
+  "fbd074ee0b13b21b": {
+   "stdout": "12\n",
+   "stderr": ""
+  },
+  "fc11b0c6963a8498": {
+   "stdout": "1 two 3.5 4 \n",
+   "stderr": ""
+  },
+  "fc5e751de1707b64": {
+   "stdout": "",
+   "stderr": "error[E0499]: cannot borrow `v` as mutable more than once at a time\n --> src/main.rs:4:13\n  |\n3 |     let a = &mut v;\n  |             ------ first mutable borrow occurs here\n4 |     let b = &mut v;\n  |             ^^^^^^ second mutable borrow occurs here\n5 |     a.push(3);\n  |     - first borrow later used here\n\nerror: aborting due to 1 previous error\n"
+  },
+  "fc8899b20d49e01c": {
+   "stdout": "4\n",
+   "stderr": ""
+  },
+  "fd2cbc1ef9610018": {
+   "stdout": "Ok(200)\nErr(TryFromIntError(PosOverflow))\n",
+   "stderr": ""
+  },
+  "fd932b6c3fd7affe": {
+   "stdout": "21 days\n",
+   "stderr": ""
+  },
+  "fe2741a076e4b445": {
+   "stdout": "released b\nworking\nreleased a\n",
+   "stderr": ""
+  },
+  "fe306a7dcc9f5961": {
+   "stdout": "12\n",
+   "stderr": ""
+  },
+  "fe90e5b0489b7097": {
+   "stdout": "8\n",
+   "stderr": ""
+  },
+  "fea34cadc9904d1f": {
+   "stdout": "ok: 40\nproblem: setting \"speed\" is not a number\nproblem: setting \"speed\" is 900, the most is 100\nusing the default, 20\n",
+   "stderr": ""
+  },
+  "ff184d170b939253": {
+   "stdout": "",
+   "stderr": "error[E0597]: `local` does not live long enough\n --> src/main.rs:6:7\n  |\n1 | fn apply<'a, F>(f: F) -> usize\n  |          -- lifetime `'a` defined here\n...\n5 |     let local = String::from(\"  made in here  \");\n  |         ----- binding `local` declared here\n6 |     f(&local).len()\n  |     --^^^^^^-\n  |     | |\n  |     | borrowed value does not live long enough\n  |     argument requires that `local` is borrowed for `'a`\n7 | }\n  | - `local` dropped here while still borrowed\n  |\nnote: requirement that the value outlives `'a` introduced here\n --> /rustc/library/core/src/ops/function.rs:76:33\n\nerror: aborting due to 1 previous error\n"
+  },
+  "ff31015b482b4398": {
+   "stdout": "6\n",
+   "stderr": ""
+  },
+  "ff3b23eadc3effe6": {
+   "stdout": "cleared for take-off\nsoup is ready\ncaptain\n",
+   "stderr": ""
+  },
+  "ff77a7da6cc84bf9": {
+   "stdout": "[144, 1, 2]\n",
+   "stderr": ""
+  },
+  "ffc3e3c687689509": {
+   "stdout": "",
+   "stderr": "error[E0603]: function `check_fuel` is private\n  --> src/main.rs:13:13\n   |\n13 |     engine::check_fuel();\n   |             ^^^^^^^^^^ private function\n   |\nnote: the function `check_fuel` is defined here\n  --> src/main.rs:6:5\n   |\n 6 |     fn check_fuel() {\n   |     ^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error\n"
+  }
+ }
+}

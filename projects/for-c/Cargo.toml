@@ -1,0 +1,10 @@
+[package]
+name = "for-c"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "for_c"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]

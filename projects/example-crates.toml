@@ -1,0 +1,12 @@
+# The crates used by single-file examples in the lessons (tools/verify.mjs copies this file).
+[package]
+name = "examples"
+version = "0.0.0"
+edition = "2024"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[workspace]
