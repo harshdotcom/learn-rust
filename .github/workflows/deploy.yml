@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # If the Pages source is still "Deploy from a branch", GitHub also publishes
+  # the README after every push. Publish the course again once that is done.
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
   workflow_dispatch:
 
 permissions:

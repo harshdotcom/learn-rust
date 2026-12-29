@@ -132,7 +132,7 @@ export function renderer({ id, results, warn }) {
       case 'predict': case 'exercise': {
         const q = seq(a, { hide: true }), ans = seq(b);
         const ex = s.type === 'exercise';
-        return `<section class="try ${s.type}"><h3>${ex ? 'Exercise' : 'Predict'}: ${inline(s.title)}</h3>${q.html}<details><summary>${ex ? 'Show a solution' : 'Show what happens'}</summary><div>${q.outs}${ans.html}</div></details></section>`;
+        return `<section class="try ${s.type}"><h3><span class="kind">${ex ? 'Exercise' : 'Predict'}<i>: </i></span>${inline(s.title)}</h3>${q.html}<details><summary>${ex ? 'Show a solution' : 'Show what happens'}</summary><div>${q.outs}${ans.html}</div></details></section>`;
       }
       case 'quiz': {
         const items = [], rest = [];

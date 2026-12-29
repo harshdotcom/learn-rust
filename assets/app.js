@@ -84,6 +84,8 @@
       btn.onclick = () => { if (done[id]) delete done[id]; else done[id] = 1; store.set('rfp-done', done); draw(); paint(); }; draw();
     }
     if ($('.review', el)) withData(review);
+    if ($('#word', el)) word(el);
+    spy(el);
     paint();
   }
   function wireQuiz(q, after) {
@@ -93,6 +95,29 @@
       if (first) { score(q.dataset.q || q.id, ok); after?.(ok); first = false; }
       if (ok) { $('.why', q).hidden = false; $$('.opts button', q).forEach(x => x.disabled = x !== b); }
     });
+  }
+  // home: any word as the bytes a String keeps on the heap
+  function word(el) {
+    const inp = $('#word', el), box = $('.giant', el), row = $('.cells', box), say = $('#wsay', el), enc = new TextEncoder();
+    const draw = () => {
+      const chars = [...inp.value], n = enc.encode(inp.value).length; row.style.setProperty('--len', Math.max(n, 1));
+      $$('.rec b', box).forEach(b => b.textContent = n);
+      row.replaceChildren(...chars.map((ch, i) => {
+        const c = doc.createElement('span'), b = doc.createElement('b'), h = doc.createElement('i'), by = [...enc.encode(ch)]; c.className = 'cell'; c.style.setProperty('--n', by.length); c.style.setProperty('--i', i);
+        b.textContent = ch === ' ' ? '\u00a0' : ch; h.append(...by.map(x => { const u = doc.createElement('u'); u.textContent = x.toString(16).padStart(2, '0'); return u; })); c.append(b, h); return c;
+      }));
+      const many = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+      say.textContent = !n ? 'An empty String: length 0, and nothing on the heap yet.' : `${many(chars.length, 'character')}, ${many(n, 'byte')} on the heap.` + (n > chars.length ? ' That is why len counts bytes, not letters.' : ' Type your own name.');
+    };
+    inp.addEventListener('input', draw); $$('.picks button', el).forEach(b => b.onclick = () => { inp.value = b.textContent; draw(); });
+  }
+  // marks the section you are reading in the list beside the text
+  let spying;
+  function spy(el) {
+    spying?.disconnect(); const links = $$('.toc a', el); if (!links.length || !window.IntersectionObserver) return;
+    const at = new Map(links.map(a => [doc.getElementById(a.getAttribute('href').slice(1).split('--').pop()), a]));
+    spying = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.removeAttribute('data-here')); at.get(e.target).setAttribute('data-here', ''); } }), { rootMargin: '-90px 0px -65% 0px' });
+    at.forEach((a, h) => h && spying.observe(h));
   }
   // Leitner boxes: a right answer moves a question to a longer gap, a wrong one back to today.
   const gaps = [0, 1, 3, 7, 16, 35], day = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
