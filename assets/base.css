@@ -46,7 +46,7 @@ main{padding:0 var(--pad) 100px clamp(20px,4vw,60px)}.home main{padding:0}
 .lb>.lt{grid-column:1;grid-row:1}.lb>.toc{grid-column:2;grid-row:1}
 .lt>:first-child{margin-top:0}
 .toc{position:sticky;top:96px;display:flex;flex-direction:column;border-left:1px solid var(--line);font-size:14px;line-height:1.35}
-.toc a{padding:8px 0 8px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--soft);text-decoration:none}.toc a:hover{color:var(--ink)}.toc a[data-here]{border-color:var(--acc);color:var(--ink)}
+.toc a{flex:none;padding:8px 0 8px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--soft);text-decoration:none}.toc a:hover{color:var(--ink)}.toc a[data-here]{border-color:var(--acc);color:var(--ink)}
 .scroll{overflow-x:auto}
 article ul,article ol{padding-left:1.35em}article li{margin:.42em 0}article li::marker{color:var(--dim)}
 code{font:.87em/1.5 var(--mono);font-variant-ligatures:none}
